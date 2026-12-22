@@ -1,1 +1,51 @@
 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Quiz Application</title>
+</head>
+
+<body>
+
+<h1>Online Quiz Application</h1>
+
+<form method="POST">
+
+    {% for q in questions %}
+
+        {% set q_index = loop.index0 %}
+
+        <h3>{{ loop.index }}. {{ q.question }}</h3>
+
+        {% for option in q.options %}
+
+            <input type="radio"
+                   name="{{ q_index }}"
+                   value="{{ option }}"
+                   required>
+
+            {{ option }} <br>
+
+        {% endfor %}
+
+    {% endfor %}
+
+    <br>
+    <button type="submit">Submit Quiz</button>
+
+</form>
+
+{% if score is defined %}
+
+    <h2>Your Result</h2>
+
+    <p>Score: {{ score }} / {{ total }}</p>
+
+    <h3>{{ feedback }}</h3>
+
+    <a href="/">Take Quiz Again</a>
+
+{% endif %}
+
+</body>
+</html>
