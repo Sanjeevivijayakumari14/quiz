@@ -1,0 +1,4 @@
+
+runtime: python315
+
+entrypoint: gunicorn -b :$PORT main:app
